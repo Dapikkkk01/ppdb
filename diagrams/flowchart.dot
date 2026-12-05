@@ -1,0 +1,28 @@
+digraph Flowchart {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.3", ranksep="0.42", label="FLOWCHART PROSES PENDAFTARAN PPDB", labelloc=t, fontsize=19, fontname="Arial", fontcolor="#17324b"];
+ node [fontname="Arial", fontsize=10, color="#2b6c9f", penwidth=1.3, margin="0.15,0.10"]; edge [fontname="Arial", fontsize=9, color="#536c7d", arrowsize=.75];
+ start [shape=oval, style=filled, fillcolor="#dff3e9", label="MULAI"];
+ open [shape=parallelogram, style=filled, fillcolor="#eaf4fb", label="Buka aplikasi PPDB"];
+ input [shape=parallelogram, style=filled, fillcolor="#eaf4fb", label="Isi formulir pendaftaran"];
+ check [shape=diamond, style=filled, fillcolor="#fff6df", label="Data lengkap &\nformat benar?"];
+ invalid [shape=parallelogram, style=filled, fillcolor="#fff0ee", label="Tampilkan pesan kesalahan"];
+ modal [shape=parallelogram, style=filled, fillcolor="#eaf4fb", label="Tampilkan konfirmasi data"];
+ agree [shape=diamond, style=filled, fillcolor="#fff6df", label="Pengguna\nmenyetujui?"];
+ server [shape=box, style=rounded, fillcolor="#f3f7fa", label="Validasi server & cek NISN"];
+ dup [shape=diamond, style=filled, fillcolor="#fff6df", label="NISN duplikat?"];
+ reject [shape=parallelogram, style=filled, fillcolor="#fff0ee", label="Tolak dan tampilkan pesan"];
+ insert [shape=box, style="rounded,filled", fillcolor="#eaf4fb", label="Simpan ke MySQL dengan\nprepared statement"];
+ saved [shape=diamond, style=filled, fillcolor="#fff6df", label="Berhasil\ndisimpan?"];
+ failure [shape=parallelogram, style=filled, fillcolor="#fff0ee", label="Tampilkan pesan gagal"];
+ result [shape=parallelogram, style=filled, fillcolor="#e7f7ee", label="Tampilkan hasil pendaftaran"];
+ end [shape=oval, style=filled, fillcolor="#dff3e9", label="SELESAI"];
+ start->open->input->check;
+ check->invalid [label="Tidak"]; invalid->input;
+ check->modal [label="Ya"]; modal->agree;
+ agree->input [label="Tidak / batal"];
+ agree->server [label="Ya"]; server->dup;
+ dup->reject [label="Ya"]; reject->input;
+ dup->insert [label="Tidak"]; insert->saved;
+ saved->failure [label="Tidak"]; failure->input;
+ saved->result [label="Ya"]; result->end;
+}

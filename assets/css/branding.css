@@ -1,0 +1,106 @@
+:root {
+  --navy: #103847;
+  --blue: #147d78;
+  --cyan: #58c8bf;
+  --green: #178568;
+}
+
+.brand-logo {
+  display: block;
+  width: 164px;
+  height: auto;
+}
+
+.hero-section {
+  background:
+    linear-gradient(110deg, rgba(8, 39, 49, .94), rgba(13, 69, 72, .76)),
+    url("../images/industry-students.jpg") center 48% / cover no-repeat;
+}
+
+.hero-copy h1 span {
+  color: #77ded3;
+}
+
+.visual-symbol {
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.visual-symbol img {
+  display: block;
+  height: 108px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.visual-school {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.program-rpl {
+  background: linear-gradient(135deg, #114f5b, #177b7d);
+}
+
+.program-tkj {
+  background: linear-gradient(135deg, #183c4d, #27656b);
+}
+
+.program-icon img {
+  display: block;
+  width: 29px;
+  height: 29px;
+}
+
+.major-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.major-preview-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+
+.major-preview-icon[hidden] {
+  display: none;
+}
+
+.major-preview {
+  margin-top: 0;
+}
+
+.major-preview.is-selected {
+  color: #147d78;
+}
+
+.footer-brand .brand-logo {
+  width: 150px;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.admin-brand .brand-logo {
+  width: 135px;
+}
+
+@media (max-width: 767px) {
+  .brand-logo {
+    width: 138px;
+  }
+
+  .admin-brand .brand-logo {
+    width: 108px;
+  }
+
+  .footer-brand .brand-logo {
+    width: 135px;
+  }
+}

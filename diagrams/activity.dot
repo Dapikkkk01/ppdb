@@ -1,0 +1,30 @@
+digraph Activity {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.4", label="ACTIVITY DIAGRAM - ALUR PENDAFTARAN PPDB", labelloc=t, fontsize=19, fontname="Arial", fontcolor="#17324b"];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#4c83a8", fillcolor="#edf5fa", margin="0.16,0.10", penwidth=1.3]; edge [fontname="Arial", fontsize=9, color="#536c7d", arrowsize=.75];
+ start [shape=oval, fillcolor="#dff3e9", color="#399b73", label="Mulai"];
+ open [label="Calon siswa membuka halaman utama"];
+ form [label="Memilih Daftar Sekarang dan membuka formulir"];
+ fill [label="Mengisi seluruh data pendaftaran"];
+ validate [shape=diamond, style=filled, fillcolor="#fff6df", color="#d6a443", label="Data lengkap dan\nformat valid?"];
+ error [label="Tampilkan pesan kesalahan\ndan perbaiki formulir", fillcolor="#fff0ee", color="#d27b70"];
+ summary [label="Tampilkan ringkasan data\n(Bootstrap Modal)"];
+ agree [shape=diamond, style=filled, fillcolor="#fff6df", color="#d6a443", label="Setuju mengirim\ndata?"];
+ edit [label="Kembali ke formulir\ndan perbaiki data"];
+ server [label="PHP memvalidasi ulang data\ndan memeriksa NISN"];
+ duplicate [shape=diamond, style=filled, fillcolor="#fff6df", color="#d6a443", label="NISN sudah\nterdaftar?"];
+ dupmsg [label="Tampilkan pesan NISN duplikat", fillcolor="#fff0ee", color="#d27b70"];
+ insert [label="INSERT dengan prepared statement\nke tabel pendaftaran"];
+ success [shape=diamond, style=filled, fillcolor="#fff6df", color="#d6a443", label="Penyimpanan\nberhasil?"];
+ failed [label="Tampilkan pesan kegagalan\ndan kembali ke formulir", fillcolor="#fff0ee", color="#d27b70"];
+ result [label="Tampilkan hasil pendaftaran\ndan informasi data tersimpan", fillcolor="#e7f7ee", color="#399b73"];
+ end [shape=oval, fillcolor="#dff3e9", color="#399b73", label="Selesai"];
+ start -> open -> form -> fill -> validate;
+ validate -> error [label="Tidak"]; error -> fill;
+ validate -> summary [label="Ya"]; summary -> agree;
+ agree -> edit [label="Tidak"]; edit -> fill;
+ agree -> server [label="Ya"]; server -> duplicate;
+ duplicate -> dupmsg [label="Ya"]; dupmsg -> fill;
+ duplicate -> insert [label="Tidak"]; insert -> success;
+ success -> failed [label="Tidak"]; failed -> fill;
+ success -> result [label="Ya"]; result -> end;
+}

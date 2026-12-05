@@ -1,0 +1,18 @@
+digraph UseCase {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.8", label="USE CASE DIAGRAM - APLIKASI PPDB", labelloc=t, fontsize=20, fontname="Arial", fontcolor="#17324b"];
+ node [fontname="Arial", fontsize=10, color="#2b6c9f", penwidth=1.5]; edge [fontname="Arial", fontsize=9, color="#647b8d"];
+ actor [shape=plaintext, label="Calon Siswa", fontsize=13, fontcolor="#17324b"];
+ subgraph cluster_app { label="Sistem Informasi PPDB"; color="#7ba8c8"; style="rounded"; penwidth=1.5;
+  info [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Melihat informasi PPDB"];
+  form [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Membuka formulir pendaftaran"];
+  fill [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Mengisi data pendaftaran"];
+  valid [shape=ellipse, style=filled, fillcolor="#f3f7fa", label="Memvalidasi data"];
+  confirm [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Melihat konfirmasi data"];
+  send [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Mengirim data pendaftaran"];
+  save [shape=ellipse, style=filled, fillcolor="#eaf8f3", label="Menyimpan data ke MySQL"];
+  result [shape=ellipse, style=filled, fillcolor="#eaf4fb", label="Melihat hasil pendaftaran"];
+ }
+ actor -> info; actor -> form; actor -> fill; actor -> confirm; actor -> send; actor -> result;
+ fill -> valid [style=dashed, label="include"]; send -> save [style=dashed, label="include"];
+ {rank=same; info; form; fill;} {rank=same; valid; confirm; send;} {rank=same; save; result;}
+}
